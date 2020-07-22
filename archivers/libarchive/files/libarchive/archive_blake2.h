@@ -21,6 +21,8 @@
 
 #if defined(_MSC_VER)
 #define BLAKE2_PACKED(x) __pragma(pack(push, 1)) x __pragma(pack(pop))
+#elif defined(__sgi)
+#define BLAKE2_PACKED(x) x
 #else
 #define BLAKE2_PACKED(x) x __attribute__((packed))
 #endif
@@ -87,6 +89,10 @@ extern "C" {
     size_t        outlen;
   } blake2bp_state;
 
+#if defined(__sgi)
+#pragma pack(1)
+#endif
+
   BLAKE2_PACKED(struct blake2s_param__
   {
     uint8_t  digest_length; /* 1 */
@@ -103,7 +109,15 @@ extern "C" {
     uint8_t  personal[BLAKE2S_PERSONALBYTES];  /* 32 */
   });
 
+#if defined(__sgi)
+#pragma pack(0)
+#endif
+
   typedef struct blake2s_param__ blake2s_param;
+
+#if defined(__sgi)
+#pragma pack(1)
+#endif
 
   BLAKE2_PACKED(struct blake2b_param__
   {
@@ -120,6 +134,10 @@ extern "C" {
     uint8_t  salt[BLAKE2B_SALTBYTES]; /* 48 */
     uint8_t  personal[BLAKE2B_PERSONALBYTES];  /* 64 */
   });
+
+#if defined(__sgi)
+#pragma pack(0)
+#endif
 
   typedef struct blake2b_param__ blake2b_param;
 
