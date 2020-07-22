@@ -35,7 +35,7 @@ $NetBSD: patch-lib_getprogname.c,v 1.1 2018/03/13 20:26:43 jmcneill Exp $
 +      if (ioctl_ok)
 +	{
 +	  char *name = buf.pr_fname;
-+	  char *namesize = sizeof buf.pr_fname;
++	  size_t namesize = sizeof (buf.pr_fname);
 +	  char *namenul = memchr (name, '\0', namesize);
 +	  size_t namelen = namenul ? namenul - name : namesize;
 +	  char *namecopy = malloc (namelen + 1);
