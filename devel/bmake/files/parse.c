@@ -144,6 +144,10 @@ __RCSID("$NetBSD: parse.c,v 1.12 2020/05/24 21:10:17 nia Exp $");
 #include <limits.h>
 #endif
 
+#ifndef SIZE_MAX
+#define SIZE_MAX ((size_t)(-1))
+#endif
+
 #ifdef HAVE_MMAP
 #include <sys/mman.h>
 
