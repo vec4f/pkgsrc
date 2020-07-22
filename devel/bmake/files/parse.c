@@ -140,6 +140,8 @@ __RCSID("$NetBSD: parse.c,v 1.12 2020/05/24 21:10:17 nia Exp $");
 
 #ifdef HAVE_STDINT_H
 #include <stdint.h>
+#else
+#include <limits.h>
 #endif
 
 #ifdef HAVE_MMAP
