@@ -116,7 +116,7 @@ c_ulimit(wp)
 #ifdef RLIMIT_SBSIZE
 		{ "sbsize(bytes)", RLIMIT, RLIMIT_SBSIZE, RLIMIT_SBSIZE, 1, 'b' },
 #endif
-		{ .name = NULL }
+		{ NULL } /* .name = NULL */
 	    };
 	static char	options[3 + NELEM(limits)];
 	rlim_t		UNINITIALIZED(val);

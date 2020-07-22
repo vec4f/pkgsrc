@@ -672,7 +672,7 @@ const	struct tokeninfo {
 #endif /* KSH */
 	/* and some special cases... */
 	{ "newline",	'\n',	FALSE },
-	{ .name = NULL }
+	{ NULL }	/* .name = NULL */
 };
 
 void
