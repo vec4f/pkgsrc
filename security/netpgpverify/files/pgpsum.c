@@ -44,6 +44,12 @@
 #undef swap16
 #undef swap32
 
+#ifdef __sgi
+#define INLINE	__inline
+#else
+#define INLINE	inline
+#endif
+
 /* ignore any dash-escape at the start of a line */
 static void
 dash_escaped_update(digest_t *hash, uint8_t *in, size_t insize)
@@ -169,7 +175,7 @@ typedef union {
 	uint8_t		i8[4];
 } u32;
 
-static inline uint16_t
+static INLINE uint16_t
 swap16(uint16_t in)
 {
 	u16	u;
@@ -178,7 +184,7 @@ swap16(uint16_t in)
 	return ((uint16_t)u.i8[0] << 8) | u.i8[1];
 }
 
-static inline uint32_t
+static INLINE uint32_t
 swap32(uint32_t in)
 {
 	u32	u;
@@ -187,7 +193,7 @@ swap32(uint32_t in)
 	return ((uint32_t)u.i8[0] << 24) | (u.i8[1] << 16) | (u.i8[2] << 8) | u.i8[3];
 }
 
-static inline int
+static INLINE int
 is_little_endian(void)
 {
 	static const int	indian = 1;

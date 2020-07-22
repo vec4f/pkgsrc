@@ -95,6 +95,12 @@
 
 #define MP_ISZERO(a) (((a)->used == 0) ? MP_YES : MP_NO)
 
+#ifdef __sgi
+#define INLINE	__inline
+#else
+#define INLINE	inline
+#endif
+
 typedef int           mp_err;
 
 static int signed_multiply(mp_int * a, mp_int * b, mp_int * c);
@@ -102,13 +108,13 @@ static int square(mp_int * a, mp_int * b);
 
 static int signed_subtract_word(mp_int *a, mp_digit b, mp_int *c);
 
-static inline void *
+static INLINE void *
 allocate(size_t n, size_t m)
 {
 	return calloc(n, m);
 }
 
-static inline void
+static INLINE void
 deallocate(void *v, size_t sz)
 {
 	USE_ARG(sz);
@@ -116,7 +122,7 @@ deallocate(void *v, size_t sz)
 }
 
 /* set to zero */
-static inline void
+static INLINE void
 mp_zero(mp_int *a)
 {
 	a->sign = MP_ZPOS;
@@ -2326,7 +2332,7 @@ fast_col_array_multiply(mp_int * a, mp_int * b, mp_int * c, int digs)
 * have less than MP_WARRAY digits and the number of 
 * digits won't affect carry propagation
 */
-static inline int
+static INLINE int
 can_use_fast_column_array(int ndigits, int used)
 {
 	return (((unsigned)ndigits < MP_WARRAY) &&
@@ -3233,7 +3239,7 @@ square(mp_int * a, mp_int * b)
 }
 
 /* find window size */
-static inline int
+static INLINE int
 find_window_size(mp_int *X)
 {
 	int	x;
@@ -4396,7 +4402,7 @@ bn_reverse(unsigned char *s, int len)
 	}
 }
 
-static inline int
+static INLINE int
 is_power_of_two(mp_digit b, int *p)
 {
 	int x;
@@ -4532,7 +4538,7 @@ static const mp_digit ltm_prime_tab[] = {
 
 #define PRIME_SIZE	__arraycount(ltm_prime_tab)
 
-static inline int
+static INLINE int
 mp_prime_is_divisible(mp_int *a, int *result)
 {
 	int     err, ix;

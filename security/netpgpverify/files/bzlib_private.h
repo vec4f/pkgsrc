@@ -51,9 +51,13 @@ typedef unsigned short  UInt16;
 #define True  ((Bool)1)
 #define False ((Bool)0)
 
-#ifndef __GNUC__
-#define __inline__  /* */
-#endif 
+#if defined(__sgi)
+#define INLINE	__inline
+#elif defined(__GNUC__)
+#define INLINE	__inline__
+#else
+#define INLINE	/* */
+#endif
 
 #ifndef BZ_NO_STDIO
 
