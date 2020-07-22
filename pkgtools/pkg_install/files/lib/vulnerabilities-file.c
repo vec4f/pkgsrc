@@ -77,6 +77,7 @@ static const char pgp_msg_end[] = "-----BEGIN PGP SIGNATURE-----\n";
 static const char pkcs7_begin[] = "-----BEGIN PKCS7-----\n";
 static const char pkcs7_end[] = "-----END PKCS7-----\n";
 
+#ifndef BOOTSTRAP
 static struct archive *
 prepare_raw_file(void)
 {
@@ -90,6 +91,7 @@ prepare_raw_file(void)
 	archive_read_support_format_raw(a);
 	return a;
 }
+#endif	// #ifndef BOOTSTRAP
 
 static void
 verify_signature_pkcs7(const char *input)
