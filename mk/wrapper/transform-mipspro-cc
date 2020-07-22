@@ -78,6 +78,7 @@ case $arg in
 -64		) mipspro_check_abi "64" ;;
 
 -c99		|\
+-signed		|\
 -M		|\
 -MDupdate	) transform_pass ;;
 
