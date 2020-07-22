@@ -303,7 +303,11 @@ struct pgpv_cursor_t {
 #endif
 
 #ifndef __printflike
+#ifdef __sgi
+#define __printflike(n, m)
+#else
 #define __printflike(n, m)		__attribute__((format(printf,n,m)))
+#endif
 #endif
 
 #ifndef MIN
@@ -409,7 +413,7 @@ struct pgpv_cursor_t {
 
 /* Forward declarations */
 static int read_all_packets(pgpv_t */*pgp*/, pgpv_mem_t */*mem*/, const char */*op*/);
-static int read_binary_file(pgpv_t */*pgp*/, const char */*op*/, const char */*fmt*/, ...) __printflike(3, 4);
+static __printflike(3, 4) int read_binary_file(pgpv_t */*pgp*/, const char */*op*/, const char */*fmt*/, ...);
 static int read_binary_memory(pgpv_t */*pgp*/, const char */*op*/, const void */*memory*/, size_t /*size*/);
 
 /* output buffer structure */
