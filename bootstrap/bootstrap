@@ -720,6 +720,7 @@ IRIX*)
 	opsys=IRIX
 	need_awk=yes
 	need_sed=yes
+	need_ksh=yes
 	set_opsys=yes
 	machine_arch=mipseb
 	check_compiler=yes
